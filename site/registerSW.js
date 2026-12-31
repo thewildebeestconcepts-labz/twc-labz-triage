@@ -1,1 +1,0 @@
-if('serviceWorker' in navigator) {window.addEventListener('load', () => {navigator.serviceWorker.register('/twc-labz-triage/sw.js', { scope: '/twc-labz-triage/' })})}
