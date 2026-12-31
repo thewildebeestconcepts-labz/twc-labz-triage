@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TWC Labz Triage — Redirecting</title>
+    <script>
+      (function () {
+        var l = window.location;
+        var host = l.hostname.toLowerCase();
+        // On *.github.io project pages, keep the first path segment as the repo base path.
+        var isProjectPage = host.endsWith('.github.io');
+        var segments = l.pathname.split('/').filter(Boolean);
+        var basePath = isProjectPage && segments.length > 0 ? '/' + segments[0] + '/' : '/';
+        var target = l.protocol + '//' + l.host + basePath + (l.search || '') + (l.hash || '');
+        l.replace(target);
+      })();
+    </script>
+  </head>
+  <body>
+    <noscript>
+      <p>Open <a href="./">TWC Labz Triage</a>.</p>
+    </noscript>
+  </body>
+</html>
