@@ -67,7 +67,7 @@ if (!self.define) {
     });
   };
 }
-define(['./workbox-afac4cd2'], (function (workbox) { 'use strict';
+define(['./workbox-0f6cd090'], (function (workbox) { 'use strict';
 
   self.skipWaiting();
   workbox.clientsClaim();
@@ -90,7 +90,7 @@ define(['./workbox-afac4cd2'], (function (workbox) { 'use strict';
     "revision": "c785d00391c5c11712027f72cd328feb"
   }, {
     "url": "index.html",
-    "revision": "fa50dafcccbd58367336c2eb4ac4e6d7"
+    "revision": "04901b039f428e31bc9a788f197a2d25"
   }, {
     "url": "apple-touch-icon.png",
     "revision": "66d294538c7cf3c425ccf96d00dcbea8"
@@ -101,7 +101,7 @@ define(['./workbox-afac4cd2'], (function (workbox) { 'use strict';
     "url": "assets/index-FmHgtDNF.css",
     "revision": null
   }, {
-    "url": "assets/index-B3Z4yWba.js",
+    "url": "assets/index-BBvIRlAR.js",
     "revision": null
   }, {
     "url": "assets/aistudio/TWC_Labs_Triage_Logo__79a622b6.png",
@@ -129,6 +129,13 @@ define(['./workbox-afac4cd2'], (function (workbox) { 'use strict';
   workbox.registerRoute(new workbox.NavigationRoute(workbox.createHandlerBoundToURL("/twc-labz-triage/index.html"), {
     denylist: [/^\/api\//]
   }));
+  workbox.registerRoute(/\/config\.js(\?.*)?$/i, new workbox.NetworkFirst({
+    "cacheName": "twc-runtime-config",
+    "networkTimeoutSeconds": 3,
+    plugins: [new workbox.CacheableResponsePlugin({
+      statuses: [0, 200]
+    })]
+  }), 'GET');
   workbox.registerRoute(/^https:\/\/fonts\.googleapis\.com\/.*/i, new workbox.CacheFirst({
     "cacheName": "google-fonts-cache",
     plugins: [new workbox.ExpirationPlugin({
