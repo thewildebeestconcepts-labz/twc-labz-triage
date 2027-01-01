@@ -32,11 +32,16 @@ jobs:
           VITE_BASE_PATH: /${{ github.event.repository.name }}/
           VITE_GAS_WEB_APP_URL: ${{ vars.VITE_GAS_WEB_APP_URL }}
 
-      - name: Ensure .nojekyll and 404.html exist in dist
+      - name: Ensure .nojekyll, 404.html, and config.js exist in dist
+        env:
+          GAS_URL: ${{ vars.VITE_GAS_WEB_APP_URL }}
         run: |
           touch ./dist/.nojekyll
           if [ -f ./deployment/github-pages/404.html ] && [ ! -f ./dist/404.html ]; then
             cp ./deployment/github-pages/404.html ./dist/404.html
+          fi
+          if [ -n "${GAS_URL}" ]; then
+            printf 'window.__TWC_CONFIG__ = {\n  GAS_WEB_APP_URL: "%s"\n};\n' "${GAS_URL}" > ./dist/config.js
           fi
 
       - name: Push built site to gh-pages branch

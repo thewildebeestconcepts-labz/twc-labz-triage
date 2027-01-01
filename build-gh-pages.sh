@@ -25,6 +25,9 @@ touch "${OUT_DIR}/.nojekyll"
 if [ -f "${SCRIPT_DIR}/404.html" ] && [ ! -f "${OUT_DIR}/404.html" ]; then
   cp "${SCRIPT_DIR}/404.html" "${OUT_DIR}/404.html"
 fi
+if [ -n "${VITE_GAS_WEB_APP_URL:-}" ]; then
+  printf 'window.__TWC_CONFIG__ = {\n  GAS_WEB_APP_URL: "%s"\n};\n' "${VITE_GAS_WEB_APP_URL}" > "${OUT_DIR}/config.js"
+fi
 
 echo ""
 echo "Done! Static GitHub Pages bundle is ready at:"
