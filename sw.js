@@ -90,7 +90,7 @@ define(['./workbox-0f6cd090'], (function (workbox) { 'use strict';
     "revision": "c785d00391c5c11712027f72cd328feb"
   }, {
     "url": "index.html",
-    "revision": "04901b039f428e31bc9a788f197a2d25"
+    "revision": "667f49f7ed9e3ca80d336efb4a34fbd3"
   }, {
     "url": "apple-touch-icon.png",
     "revision": "66d294538c7cf3c425ccf96d00dcbea8"
@@ -98,10 +98,10 @@ define(['./workbox-0f6cd090'], (function (workbox) { 'use strict';
     "url": "404.html",
     "revision": "6ef9eb81ddbe7015037cdc17739877e7"
   }, {
-    "url": "assets/index-FmHgtDNF.css",
+    "url": "assets/index-CVjhJ9aN.js",
     "revision": null
   }, {
-    "url": "assets/index-BBvIRlAR.js",
+    "url": "assets/index-BZXaYkgD.css",
     "revision": null
   }, {
     "url": "assets/aistudio/TWC_Labs_Triage_Logo__79a622b6.png",
